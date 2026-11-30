@@ -33,9 +33,9 @@ jobs:
             echo "c7789f3955879dfdf95129ba4f9cf773c2f99e1ab9c59f80244f0b736d60883a  $RUNNER_TEMP/qingru-site.zip" | sha256sum --check
             unzip -q "$RUNNER_TEMP/qingru-site.zip" -d "$RUNNER_TEMP/qingru-unpacked"
             cp -a "$RUNNER_TEMP/qingru-unpacked/清如AI/." "$RUNNER_TEMP/qingru-site/"
-            if [[ -f qingru-finesse.zip ]]; then
-              echo "f00f75d5e4f9acb53578fc0bd29fdbf0a4aa1ca5cd4532faa8c51db8dc616f16  qingru-finesse.zip" | sha256sum --check
-              unzip -oq qingru-finesse.zip -d "$RUNNER_TEMP/qingru-site"
+            if [[ -f qingru-transition.zip ]]; then
+              echo "158f194df1089e5ca4fdce7ef8a77aabc9ecc1e16a9a8c44bf7af325a692dd36  qingru-transition.zip" | sha256sum --check
+              unzip -oq qingru-transition.zip -d "$RUNNER_TEMP/qingru-site"
             fi
           fi
           test -f "$RUNNER_TEMP/qingru-site/index.html"
