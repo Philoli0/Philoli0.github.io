@@ -33,18 +33,18 @@ jobs:
             echo "c7789f3955879dfdf95129ba4f9cf773c2f99e1ab9c59f80244f0b736d60883a  $RUNNER_TEMP/qingru-site.zip" | sha256sum --check
             unzip -q "$RUNNER_TEMP/qingru-site.zip" -d "$RUNNER_TEMP/qingru-unpacked"
             cp -a "$RUNNER_TEMP/qingru-unpacked/清如AI/." "$RUNNER_TEMP/qingru-site/"
-            if [[ -f qingru-once.zip ]]; then
-              echo "39b65d1dfd3bda6d72fa284dcaf7926c5110283de6ba2930812229d92d96ce05  qingru-once.zip" | sha256sum --check
-              unzip -oq qingru-once.zip -d "$RUNNER_TEMP/qingru-site"
+            if [[ -f qingru-finesse.zip ]]; then
+              echo "f00f75d5e4f9acb53578fc0bd29fdbf0a4aa1ca5cd4532faa8c51db8dc616f16  qingru-finesse.zip" | sha256sum --check
+              unzip -oq qingru-finesse.zip -d "$RUNNER_TEMP/qingru-site"
             fi
           fi
           test -f "$RUNNER_TEMP/qingru-site/index.html"
           test -f "$RUNNER_TEMP/qingru-site/classroom.html"
           for entry in "$RUNNER_TEMP/qingru-site/"*.html; do
-            sed -i -E 's@(qingru\.css|classroom\.css|site-runtime\.js|classroom-runtime\.js|research-runtime\.js|navigation\.js|report-reader\.css|report-reader\.mjs|assets/fonts/qingru-sans-ui\.woff2|assets/research/[a-z-]+\.png|reports/qingru-research-(report|reading)\.(pdf|docx))(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$entry"
+            sed -i -E 's@(qingru\.css|classroom\.css|site-runtime\.js|classroom-runtime\.js|research-runtime\.js|navigation\.js|brand-qingru-ink\.svg|report-reader\.css|report-reader\.mjs|assets/fonts/qingru-(sans-ui|poem)\.woff2|assets/research/[a-z-]+\.png|reports/qingru-research-(report|reading)\.(pdf|docx))(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$entry"
           done
           for sheet in "$RUNNER_TEMP/qingru-site/qingru.css" "$RUNNER_TEMP/qingru-site/classroom.css"; do
-            sed -i -E 's@(assets/fonts/qingru-sans-(ui|reading)\.woff2)(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$sheet"
+            sed -i -E 's@(assets/fonts/qingru-(sans-(ui|reading)|poem)\.woff2)(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$sheet"
           done
       - uses: actions/upload-pages-artifact@v4
         with:
