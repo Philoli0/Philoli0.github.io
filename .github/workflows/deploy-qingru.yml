@@ -38,11 +38,13 @@ jobs:
               unzip -oq qingru-navy.zip -d "$RUNNER_TEMP/qingru-site"
             fi
           fi
+          echo "0a288a0f6d04998932044312808fd14cc7d638effcbce27cdae2e085f8eeacfb  qingru-readable-20261205.zip" | sha256sum --check
+          unzip -oq qingru-readable-20261205.zip -d "$RUNNER_TEMP/qingru-site"
           test -f "$RUNNER_TEMP/qingru-site/index.html"
           test -f "$RUNNER_TEMP/qingru-site/classroom.html"
-          for entry in "$RUNNER_TEMP/qingru-site/"*.html; do
+          while IFS= read -r -d '' entry; do
             sed -i -E 's@(qingru\.css|classroom\.css|site-runtime\.js|classroom-runtime\.js|research-runtime\.js|navigation\.js|brand-qingru-ink\.svg|report-reader\.css|report-reader\.mjs|assets/fonts/qingru-(sans-ui|poem)\.woff2|assets/research/[a-z-]+\.png|reports/qingru-research-(report|reading)\.(pdf|docx))(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$entry"
-          done
+          done < <(find "$RUNNER_TEMP/qingru-site" -type f -name '*.html' -print0)
           for sheet in "$RUNNER_TEMP/qingru-site/qingru.css" "$RUNNER_TEMP/qingru-site/classroom.css"; do
             sed -i -E 's@(assets/fonts/qingru-(sans-(ui|reading)|poem)\.woff2)(\?[^" ]*)?"@\1?v=${{ github.sha }}"@g' "$sheet"
           done
