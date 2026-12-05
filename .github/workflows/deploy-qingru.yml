@@ -40,6 +40,10 @@ jobs:
           fi
           echo "0a288a0f6d04998932044312808fd14cc7d638effcbce27cdae2e085f8eeacfb  qingru-readable-20261205.zip" | sha256sum --check
           unzip -oq qingru-readable-20261205.zip -d "$RUNNER_TEMP/qingru-site"
+          echo "a30ef6acba11bf88dc5e1409e146dd917172bb58dac101cb73adb14a827d69e1  qingru-streaming-20261205.zip" | sha256sum --check
+          unzip -oq qingru-streaming-20261205.zip -d "$RUNNER_TEMP/qingru-site"
+          echo "49e120118f1001495727dbf37ab2d3f31c1df4d5c749a897d22f4e71fc27679a  market-equilibrium-classroom-20261205.mp4" | sha256sum --check
+          cp market-equilibrium-classroom-20261205.mp4 "$RUNNER_TEMP/qingru-site/assets/market-equilibrium-classroom-20261205.mp4"
           test -f "$RUNNER_TEMP/qingru-site/index.html"
           test -f "$RUNNER_TEMP/qingru-site/classroom.html"
           while IFS= read -r -d '' entry; do
