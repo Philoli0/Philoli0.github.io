@@ -44,6 +44,8 @@ jobs:
           unzip -oq qingru-streaming-20261205.zip -d "$RUNNER_TEMP/qingru-site"
           echo "49e120118f1001495727dbf37ab2d3f31c1df4d5c749a897d22f4e71fc27679a  market-equilibrium-classroom-20261205.mp4" | sha256sum --check
           cp market-equilibrium-classroom-20261205.mp4 "$RUNNER_TEMP/qingru-site/assets/market-equilibrium-classroom-20261205.mp4"
+          echo "8b62a265e082d230a4d2c95fbd44338b351f2f6e80b40b47b8ce9d3569d86ab8  qingru-report-fix-20261208.zip" | sha256sum --check
+          unzip -oq qingru-report-fix-20261208.zip -d "$RUNNER_TEMP/qingru-site"
           test -f "$RUNNER_TEMP/qingru-site/index.html"
           test -f "$RUNNER_TEMP/qingru-site/classroom.html"
           while IFS= read -r -d '' entry; do
